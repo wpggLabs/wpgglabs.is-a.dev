@@ -1,67 +1,77 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+
+const statusItems = [
+  ["build status", "active"],
+  ["latest", "DriverWatch NYC"],
+  ["mode", "ship"],
+];
+
+const logs = [
+  "git push accepted",
+  "EAS build success",
+  "Supabase migration complete",
+  "Vercel deployment ready",
+];
 
 export function Hero() {
   return (
-    <section className="relative min-h-[100svh] flex items-center pt-24 pb-20">
+    <section className="relative border-b border-white/[0.07] pt-18 pb-7 sm:pt-22 sm:pb-8">
       <Container>
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="section-label mb-8"
-        >
-          wpggLabs
-        </motion.p>
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,33rem)] lg:items-end">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="min-w-0"
+          >
+            <p className="mb-2.5 font-mono text-[11px] text-[var(--color-terminal)]">
+              software lab // mobile apps // automation // AI tools
+            </p>
+            <h1 className="max-w-[12ch] text-[clamp(2.7rem,7.1vw,6.25rem)] font-semibold leading-[0.84] tracking-tight text-white">
+              wpggLabs
+            </h1>
+            <p className="mt-3 font-mono text-sm text-zinc-400 sm:text-[15px]">
+              software lab // shipping small tools fast
+            </p>
+          </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="text-balance max-w-4xl text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
-        >
-          Independent Software Laboratory
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.35 }}
-          className="mt-8 max-w-xl text-base leading-relaxed text-zinc-500 sm:text-lg sm:leading-relaxed"
-        >
-          Privacy-first utility apps and experimental software built for
-          real-world use.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
-        >
-          <Button href="#projects">View Projects</Button>
-          <Button href="#contact" variant="secondary">
-            Contact
-          </Button>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="mt-24 flex items-center gap-6 border-t border-white/[0.06] pt-8"
-        >
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-600">
-            Signal
-          </span>
-          <span className="h-px flex-1 max-w-xs bg-gradient-to-r from-white/20 to-transparent" />
-          <span className="font-mono text-[11px] text-zinc-600">
-            04 active experiments
-          </span>
-        </motion.div>
+          <motion.aside
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="border border-white/[0.09] bg-black/75 shadow-[0_18px_80px_oklch(0%_0_0_/_0.32)]"
+            aria-label="Build status"
+          >
+            <div className="grid grid-cols-3 divide-x divide-white/[0.07] border-b border-white/[0.07]">
+              {statusItems.map(([label, value]) => (
+                <div key={label} className="min-w-0 px-3 py-3">
+                  <p className="truncate font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-500">
+                    {label}
+                  </p>
+                  <p className="mt-1 truncate font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-200">
+                    {value}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <ol className="list-none divide-y divide-white/[0.055]">
+              {logs.map((log, index) => (
+                <li key={log} className="flex items-center gap-3 px-3 py-2.5">
+                  <span className="h-1.5 w-1.5 bg-[var(--color-terminal)] shadow-[0_0_18px_var(--color-terminal)]" />
+                  <span className="font-mono text-[11px] text-zinc-400">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="min-w-0 truncate font-mono text-xs text-zinc-300">
+                    {log}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </motion.aside>
+        </div>
       </Container>
     </section>
   );

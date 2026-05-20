@@ -1,22 +1,50 @@
-export const stackCategories = [
+export const stackItems = [
   {
-    label: "Mobile",
-    items: ["React Native", "Expo", "Capacitor"],
+    name: "React Native",
+    status: "production",
   },
   {
-    label: "Web",
-    items: ["Next.js", "TypeScript", "Vite"],
+    name: "Expo",
+    status: "production",
   },
   {
-    label: "Backend & Data",
-    items: ["Supabase", "RevenueCat"],
+    name: "Supabase",
+    status: "production",
   },
   {
-    label: "Games",
-    items: ["Phaser"],
+    name: "RevenueCat",
+    status: "verified",
   },
   {
-    label: "Principles",
-    items: ["Privacy-first", "Offline-capable", "Minimal UX"],
+    name: "Vercel",
+    status: "ready",
   },
+  {
+    name: "OpenAI",
+    status: "integrated",
+  },
+  {
+    name: "Codex",
+    status: "daily",
+  },
+  {
+    name: "Cloudflare",
+    status: "active",
+  },
+  {
+    name: "PostgreSQL",
+    status: "migration-safe",
+  },
+  {
+    name: "TypeScript",
+    status: "strict",
+  },
+] as const;
+
+export const activityItems = [
+  "PDF pagination",
+  "Push alerts",
+  "TLC monitoring",
+  "Paywall fallback",
+  "Site deploy",
 ] as const;
