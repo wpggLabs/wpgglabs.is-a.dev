@@ -2,7 +2,10 @@ export type Project = {
   id: string;
   name: string;
   description: string;
+  identity: string;
   stack: string[];
+  platforms: string[];
+  status: string;
   index: string;
 };
 
@@ -10,33 +13,41 @@ export const projects: Project[] = [
   {
     id: "quickreceipt",
     name: "QuickReceipt",
-    description:
-      "Privacy-first receipt maker for rideshare drivers and businesses.",
+    identity: "receipt utility",
+    description: "Clean receipt PDFs from mobile.",
     stack: ["Expo", "React Native", "RevenueCat"],
+    platforms: ["iOS", "Android"],
+    status: "live",
     index: "01",
   },
   {
     id: "driverwatch-nyc",
     name: "DriverWatch NYC",
-    description:
-      "NYC TLC monitoring utility with alerts, renewals, and exam prep.",
+    identity: "monitoring app",
+    description: "TLC status and push monitoring.",
     stack: ["Expo", "Supabase", "TypeScript"],
+    platforms: ["iOS", "Android"],
+    status: "active build",
     index: "02",
   },
   {
     id: "finishdose",
     name: "FinishDose",
-    description:
-      "Minimal medicine reminder focused on simplicity and privacy.",
-    stack: ["Vite", "Capacitor"],
+    identity: "reminder app",
+    description: "Offline-first reminder loop.",
+    stack: ["Capacitor", "TypeScript"],
+    platforms: ["iOS", "Android", "Web"],
+    status: "hardening",
     index: "03",
   },
   {
     id: "meteor-shield",
     name: "Meteor Shield",
-    description:
-      "Experimental sci-fi arcade defense game built with Phaser.",
+    identity: "game prototype",
+    description: "Arcade defense experiment.",
     stack: ["Phaser", "TypeScript"],
+    platforms: ["Web"],
+    status: "prototype",
     index: "04",
   },
 ];

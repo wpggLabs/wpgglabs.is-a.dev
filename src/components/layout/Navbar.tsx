@@ -33,10 +33,10 @@ export function Navbar() {
           : "border-b border-transparent bg-transparent",
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:h-[4.5rem] sm:px-8 lg:px-12">
+      <nav className="mx-auto flex h-12 w-full max-w-[1760px] items-center justify-between px-[clamp(20px,4vw,64px)]">
         <Link
           href="/"
-          className="group flex items-baseline gap-1.5 text-sm font-medium tracking-tight text-white"
+          className="group flex items-baseline gap-1.5 font-mono text-sm font-medium tracking-tight text-white"
           onClick={() => setMenuOpen(false)}
         >
           <span>wpgg</span>
@@ -45,12 +45,12 @@ export function Navbar() {
           </span>
         </Link>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-[13px] text-zinc-500 transition-colors duration-300 hover:text-white"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500 transition-colors duration-300 hover:text-white"
               >
                 {link.label}
               </a>
@@ -60,7 +60,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+          className="relative z-50 flex h-9 w-9 flex-col items-center justify-center gap-1.5 md:hidden"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
