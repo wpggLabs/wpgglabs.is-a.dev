@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function Footer() {
   const year = new Date().getFullYear();
 
@@ -18,9 +20,9 @@ export function Footer() {
             <a href="mailto:wpgglabs@gmail.com" className="transition-colors hover:text-white">
               Email
             </a>
-            <a href="/privacy/quickreceipt" className="transition-colors hover:text-white">
+            <Link href="/privacy" className="transition-colors hover:text-white">
               Privacy
-            </a>
+            </Link>
           </div>
         </div>
       </div>

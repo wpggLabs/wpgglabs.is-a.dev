@@ -29,4 +29,4 @@ npm run build
 - Homepage sections live in `src/components/sections/`.
 - Product data lives in `src/data/projects.ts`.
 - Stack and activity data live in `src/data/stack.ts`.
-- Legal routes remain under `src/app/privacy/*` and `src/app/terms/*`.
+- Privacy policies use `src/app/privacy/[slug]` with content in `src/content/privacy/*`; terms remain under `src/app/terms/*`.
