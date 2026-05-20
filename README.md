@@ -1,32 +1,63 @@
-# wpggLabs
+<p align="center">
+  <code>software lab // mobile apps // automation // AI tools</code>
+</p>
 
-Independent product lab website for `wpggLabs.is-a.dev`.
+<h1 align="center">wpggLabs</h1>
 
-## Stack
+<p align="center">
+  <code>software lab // shipping small tools fast</code>
+</p>
 
-- Next.js 16 app router
-- React 19
-- Tailwind CSS v4
-- Framer Motion
+<p align="center">
+  <a href="https://wpgglabs.is-a.dev">Website</a>
+  ·
+  <a href="mailto:wpgglabs@gmail.com">Email</a>
+</p>
 
-## Local development
+---
 
-```bash
-npm run dev
+### build status
+
+| build status | latest | mode |
+| --- | --- | --- |
+| active | DriverWatch NYC | ship |
+
+```txt
+01  git push accepted
+02  EAS build success
+03  Supabase migration complete
+04  Vercel deployment ready
 ```
 
-Open `http://localhost:3000`.
+### active product surface
 
-## Validation
+| # | product | identity | status | platforms |
+| --- | --- | --- | --- | --- |
+| 01 | QuickReceipt | receipt utility | live | iOS / Android |
+| 02 | DriverWatch NYC | monitoring app | active build | iOS / Android |
+| 03 | FinishDose | reminder app | hardening | iOS / Android / Web |
+| 04 | Meteor Shield | game prototype | prototype | Web |
 
-```bash
-npm run lint
-npm run build
+### production toolchain
+
+| production | verified | ready | integrated |
+| --- | --- | --- | --- |
+| React Native | RevenueCat | Vercel | OpenAI |
+| Expo | TypeScript | Cloudflare | Codex |
+| Supabase | PostgreSQL | Next.js | Tailwind CSS |
+
+### recent ops
+
+```txt
+T-01  PDF pagination
+T-02  Push alerts
+T-03  TLC monitoring
+T-04  Paywall fallback
+T-05  Site deploy
 ```
 
-## Content
+---
 
-- Homepage sections live in `src/components/sections/`.
-- Product data lives in `src/data/projects.ts`.
-- Stack and activity data live in `src/data/stack.ts`.
-- Privacy policies use `src/app/privacy/[slug]` with content in `src/content/privacy/*`; terms remain under `src/app/terms/*`.
+<p align="center">
+  <code>wpggLabs // build small // ship clean</code>
+</p>
