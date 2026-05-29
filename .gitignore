@@ -25,6 +25,7 @@
 *.pem
 .hallmark/
 .lazyweb/
+/asset/
 
 # debug
 npm-debug.log*
