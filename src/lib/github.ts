@@ -90,7 +90,12 @@ function firstClause(name: string, desc: string | null): string {
 
 export async function getSnapshot(): Promise<Snapshot> {
   try {
-    const repos = await gh<Repo[]>(`/users/${USER}/repos?per_page=100&sort=pushed`);
+    // With a token, use the authenticated endpoint so private repos are
+    // included in the counts. The public /users/:u/repos endpoint never
+    // returns private repos, even when authenticated.
+    const repos = TOKEN
+      ? await gh<Repo[]>(`/user/repos?per_page=100&affiliation=owner&sort=pushed`)
+      : await gh<Repo[]>(`/users/${USER}/repos?per_page=100&sort=pushed`);
 
     const owned = repos.filter((r) => r.name !== USER && !r.fork);
     const public_ = owned.filter((r) => !r.private && !r.archived);
