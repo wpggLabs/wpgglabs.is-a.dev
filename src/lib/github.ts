@@ -100,6 +100,12 @@ export async function getSnapshot(): Promise<Snapshot> {
     const owned = repos.filter((r) => r.name !== USER && !r.fork);
     const public_ = owned.filter((r) => !r.private && !r.archived);
 
+    // Build-time diagnostic (no secret values) — visible in CI logs.
+    console.log(
+      `[github] token=${TOKEN ? "yes" : "no"} repos=${repos.length} ` +
+        `owned=${owned.length} private=${owned.filter((r) => r.private).length}`,
+    );
+
     // Language bytes, aggregated across repos (parallel, failure-tolerant).
     const langBytes = new Map<string, number>();
     const results = await Promise.allSettled(
