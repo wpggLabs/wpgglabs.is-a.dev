@@ -87,6 +87,15 @@ function firstClause(name: string, desc: string | null): string {
   return d;
 }
 
+// GitHub's homepage field often omits the scheme ("example.com/x"). Without it
+// an <a href> resolves relative to the site and points at the wrong address.
+function normalizeUrl(raw: string | null | undefined): string | null {
+  const v = raw?.trim();
+  if (!v) return null;
+  if (/^https?:\/\//i.test(v)) return v;
+  return `https://${v.replace(/^\/+/, "")}`;
+}
+
 export async function getSnapshot(): Promise<Snapshot> {
   try {
     // With a token, use the authenticated endpoint so private repos are
@@ -123,11 +132,16 @@ export async function getSnapshot(): Promise<Snapshot> {
       pct: (100 * bytes) / total,
     }));
 
-    const builds: Build[] = public_.slice(0, 6).map((r) => ({
+    // Don't let the site list itself as a "build" (it's meta, and its homepage
+    // is the raw Vercel alias). Keep it in the language/stat aggregates though.
+    const builds: Build[] = public_
+      .filter((r) => r.name.toLowerCase() !== "wpgglabs.is-a.dev")
+      .slice(0, 6)
+      .map((r) => ({
       name: r.name,
       description: firstClause(r.name, r.description) || "—",
       language: r.language,
-      homepage: r.homepage?.trim() || null,
+      homepage: normalizeUrl(r.homepage),
       url: r.html_url,
       pushedAt: r.pushed_at,
       icon: ICON[r.name] ?? "▪️",
