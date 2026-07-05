@@ -44,7 +44,7 @@ export function Footer({ live }: { live: boolean }) {
         <div className="mt-8 flex flex-col gap-1 text-[11px] text-[var(--faint)] sm:flex-row sm:items-center sm:justify-between">
           <span>built for an audience of one © {new Date().getFullYear()} wpggLabs</span>
           <span>
-            {live ? "last sync" : "cached"}: {stamp} UTC — rebuilt daily from the github api
+            {live ? "last sync" : "cached"}: {stamp} UTC — refreshed hourly from the github api
           </span>
         </div>
       </div>

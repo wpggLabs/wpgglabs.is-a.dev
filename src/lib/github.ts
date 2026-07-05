@@ -1,4 +1,4 @@
-// GitHub data for the homepage, fetched at build time. Same idea as the
+// GitHub data for the homepage, fetched with hourly ISR. Same idea as the
 // profile repo's scripts/build.py. Degrades gracefully: no token → public
 // data only; API down → a committed fallback so the page never renders empty.
 
@@ -9,9 +9,8 @@ const API = "https://api.github.com";
 // folds private repos into the counts — never by name. Public build works without it.
 const TOKEN = process.env.GH_PAT || process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 
-// Data is fetched at build time (static export); the daily Actions rebuild is
-// what refreshes it. revalidate is a no-op under export but harmless.
-const REVALIDATE = 3600;
+// ISR window: the fetch result is cached and revalidated hourly at the edge.
+const REVALIDATE = 3600; // 1 hour
 
 export type Build = {
   name: string;
@@ -99,12 +98,6 @@ export async function getSnapshot(): Promise<Snapshot> {
 
     const owned = repos.filter((r) => r.name !== USER && !r.fork);
     const public_ = owned.filter((r) => !r.private && !r.archived);
-
-    // Build-time diagnostic (no secret values) — visible in CI logs.
-    console.log(
-      `[github] token=${TOKEN ? "yes" : "no"} repos=${repos.length} ` +
-        `owned=${owned.length} private=${owned.filter((r) => r.private).length}`,
-    );
 
     // Language bytes, aggregated across repos (parallel, failure-tolerant).
     const langBytes = new Map<string, number>();
