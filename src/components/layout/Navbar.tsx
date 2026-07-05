@@ -29,20 +29,19 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500",
         scrolled
-          ? "border-b border-white/[0.06] bg-black/60 backdrop-blur-xl"
+          ? "border-b border-white/[0.06] bg-[#0c0c0c]/70 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent",
       )}
     >
-      <nav className="mx-auto flex h-12 w-full max-w-[1760px] items-center justify-between px-[clamp(20px,4vw,64px)]">
+      <nav className="mx-auto flex h-12 w-full max-w-[1180px] items-center justify-between px-[clamp(20px,4vw,40px)]">
         <Link
           href="/"
-          className="group flex items-baseline gap-1.5 font-mono text-sm font-medium tracking-tight text-white"
+          className="group flex items-center gap-2 text-sm font-bold tracking-tight text-[var(--fg)]"
           onClick={() => setMenuOpen(false)}
         >
-          <span>wpgg</span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500 transition-colors group-hover:text-zinc-300">
-            Labs
-          </span>
+          <span className="text-[var(--prompt)]">PS</span>
+          <span className="text-[var(--dim)]">C:\wpggLabs&gt;</span>
+          <span className="hidden sm:inline">whoami</span>
         </Link>
 
         <ul className="hidden items-center gap-6 md:flex">
@@ -50,7 +49,7 @@ export function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500 transition-colors duration-300 hover:text-white"
+                className="text-[11px] tracking-tight text-[var(--dim)] transition-colors duration-300 hover:text-[var(--fg)]"
               >
                 {link.label}
               </a>
@@ -87,9 +86,9 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-40 bg-[#0c0c0c]/97 backdrop-blur-xl md:hidden"
           >
-            <ul className="flex h-full flex-col items-center justify-center gap-10">
+            <ul className="flex h-full flex-col items-center justify-center gap-8">
               {navLinks.map((link, i) => (
                 <motion.li
                   key={link.href}
@@ -99,10 +98,10 @@ export function Navbar() {
                 >
                   <a
                     href={link.href}
-                    className="text-2xl font-medium tracking-tight text-white"
+                    className="text-xl tracking-tight text-[var(--fg)]"
                     onClick={() => setMenuOpen(false)}
                   >
-                    {link.label}
+                    <span className="text-[var(--prompt)]">&gt;</span> {link.label}
                   </a>
                 </motion.li>
               ))}

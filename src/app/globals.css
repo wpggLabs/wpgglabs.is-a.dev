@@ -1,27 +1,23 @@
-/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 */
-/* Hallmark · macrostructure: Compact Command Center · tone: futuristic product lab interface · anchor hue: terminal green */
 @import "tailwindcss";
-@import "../../tokens.css";
+@import "./tokens.css";
 
 :root {
-  --background: var(--color-ink);
-  --foreground: var(--color-paper);
-  --muted: var(--color-muted);
-  --subtle: var(--color-subtle);
-  --border: var(--color-rule);
-  --border-hover: var(--color-rule-strong);
-  --surface: var(--color-surface);
-  --surface-hover: var(--color-surface-strong);
+  --background: var(--term-bg);
+  --foreground: var(--fg);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-subtle: var(--subtle);
-  --color-border: var(--border);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-fg: var(--fg);
+  --color-dim: var(--dim);
+  --color-faint: var(--faint);
+  --color-prompt: var(--prompt);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+  --color-rule: var(--rule);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
 }
 
 html {
@@ -32,65 +28,70 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-code), ui-monospace, "Cascadia Code", "Consolas", monospace;
   overflow-x: clip;
-}
-
-main > section {
-  width: 100%;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-rule-strong);
-  color: var(--color-paper);
+  background: var(--fg);
+  color: var(--term-bg);
 }
 
 .text-balance {
   text-wrap: balance;
 }
 
-.grid-bg {
-  background-image:
-    linear-gradient(var(--color-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: linear-gradient(to bottom, black, transparent 88%);
-  animation: grid-drift 18s linear infinite;
-}
-
-.noise-bg::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 128px 128px;
-}
-
+/* used by the legal / privacy pages */
 .section-label {
   font-size: 0.625rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-meta);
+  color: var(--dim);
 }
 
-@keyframes grid-drift {
-  from {
-    transform: translate3d(0, 0, 0);
+/* faint scanline grid behind the whole page */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 92%);
+}
+
+/* blinking block cursor, matching the profile banner's 1.06s cadence */
+.cursor {
+  display: inline-block;
+  width: 0.58em;
+  height: 1.05em;
+  vertical-align: text-bottom;
+  background: var(--fg);
+  animation: blink 1.06s steps(1) infinite;
+}
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
   }
-  to {
-    transform: translate3d(40px, 40px, 0);
+  50.01%,
+  100% {
+    opacity: 0;
   }
+}
+
+.prompt::before {
+  content: "PS C:\\wpggLabs> ";
+  color: var(--dim);
+}
+.prompt > .glyph {
+  color: var(--prompt);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--color-terminal);
-  outline-offset: 4px;
+  outline: 2px solid var(--prompt);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {

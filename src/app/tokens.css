@@ -1,0 +1,44 @@
+/* wpggLabs · terminal tokens — Windows PowerShell palette, ported from the profile repo */
+:root {
+  /* terminal surface */
+  --term-bg: #0c0c0c;        /* Windows Terminal default black */
+  --term-chrome: #161616;    /* title bar */
+  --fg: #f2f2f2;             /* bright white text */
+  --dim: #8a8a8a;            /* secondary grey */
+  --faint: #3a3a3a;          /* chrome lines / borders */
+  --prompt: #19c37d;         /* the one whisper of green */
+  --amber: #febc2e;
+  --red: #ff5f57;
+
+  --rule: #ffffff14;         /* hairline rules on black */
+  --rule-strong: #ffffff29;
+  --surface: #ffffff08;
+  --surface-strong: #ffffff12;
+  --grid: #ffffff07;
+
+  --font-code: var(--font-cascadia);
+  --font-body: var(--font-geist-sans);
+
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-display: clamp(3rem, 8vw, 6.5rem);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-med: 300ms;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+}
