@@ -33,6 +33,12 @@ for (const needle of ["whoami", "Get-Builds", "Get-Languages", "Get-Contact"]) {
 if (/github\.com\/wpggLabs\/[a-z0-9._-]+/i.test(index)) ok("homepage links at least one repo");
 else fail("homepage has no repo links");
 
+// Diagnostic: what stat counts actually landed in the emitted HTML.
+const grab = (label) => (index.match(new RegExp(`([+0-9]+)</code>[^<]*<!-- -->${label}`)) || [, "?"])[1];
+console.log(
+  `[smoke] emitted stats → public=${grab("public repos")} private=${grab("private builds")} langs=${grab("languages")}`,
+);
+
 // privacy routes still shipped
 checkFile("privacy/index.html");
 checkFile("privacy/quickreceipt/index.html");
