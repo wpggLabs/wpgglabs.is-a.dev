@@ -7,7 +7,8 @@ recently pushed.
 
 ## How it stays current
 
-The homepage reads from the GitHub API at build time (`src/lib/github.ts`):
+The homepage reads from the GitHub API in a Server Component with hourly ISR
+(`src/lib/github.ts`):
 
 - **Builds** — the 6 most-recently-pushed public repos, first-clause descriptions.
 - **Languages** — aggregated language bytes across every repo, as a bar.
@@ -17,32 +18,28 @@ There is no hand-maintained project list. If the API is rate-limited or down,
 it falls back to a committed last-known-good snapshot so the page never renders
 empty.
 
-The site is a **static export** deployed to **GitHub Pages**. A scheduled
-GitHub Actions workflow (`.github/workflows/deploy.yml`) rebuilds it daily, so
-new repos and pushes show up without touching the code.
-
 ### The token
 
-Set a repo secret named **`GH_PAT`** (Settings → Secrets and variables →
-Actions). A fine-grained PAT with **Contents: Read** + **Metadata: Read** on all
-your repos — or a classic PAT with `repo` scope — lifts the API rate limit and
-folds private-repo counts into the stats (never by name). Without it the build
-still works on public data. The same token is used by the profile repo.
+Set an env var **`GH_PAT`** in the Vercel project (Settings → Environment
+Variables). A fine-grained PAT with **Contents: Read** + **Metadata: Read** on
+all your repos — or a classic PAT with `repo` scope — lifts the API rate limit
+and folds private-repo counts into the stats (never by name). Without it the
+build still works on public data. The same token is used by the profile repo.
 
 ## Local dev
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # type-check + lint + static export → ./out
-```
+npm run build    # type-check + lint + production build
 
-`GH_PAT=<token> npm run build` locally if you want the private counts.
+GH_PAT=<token> npm run build   # to include private counts locally
+```
 
 ## Stack
 
-Next.js 16 (App Router, static export) · React 19 · TypeScript (strict) ·
-Tailwind v4 · Framer Motion · Cascadia Code + Geist.
+Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind v4 ·
+Framer Motion · Cascadia Code + Geist. Deployed on Vercel.
 
 ## Structure
 
@@ -53,9 +50,3 @@ src/
   content/        per-app privacy policy content
   lib/github.ts   GitHub snapshot — the auto-update source
 ```
-
-## Notes
-
-GitHub Pages can't set custom response headers (CSP, HSTS, etc.). For a static
-personal site that's an accepted trade-off; move to Cloudflare Pages if headers
-become a requirement.

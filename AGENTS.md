@@ -15,12 +15,12 @@ and content pulled live from the GitHub API so nothing goes stale by hand.
 - **Voice matters.** Terminal/PowerShell framing, lowercase, deadpan, honest.
   No marketing tone, no generic "software lab" copy, no filler comments.
 - **Content is data-driven.** The homepage's projects, languages, and stats
-  come from `src/lib/github.ts` at build time. Don't hardcode a project list.
-- **Static export.** `output: "export"` → GitHub Pages. No server at runtime:
-  no `headers()`, no route handlers, no server actions, no ISR. Data is baked
-  at build; the daily Actions workflow (`.github/workflows/deploy.yml`) refreshes it.
-- **Secret:** `GH_PAT` (repo secret) feeds private-repo counts; builds work without it.
-- **Hosting:** GitHub Pages via `public/CNAME`. Not Vercel — don't add Vercel config.
+  come from `src/lib/github.ts` (hourly ISR). Don't hardcode a project list.
+- **Hosting:** Vercel (the `is-a.dev` domain points here). Standard Next build
+  with ISR + security headers in `next.config.ts`.
+- **Secret:** `GH_PAT` is a Vercel env var — it feeds private-repo counts and
+  requires the authenticated `/user/repos` endpoint. Builds work without it
+  (public data only). The same token is used by the profile repo.
 
 ## Layout
 

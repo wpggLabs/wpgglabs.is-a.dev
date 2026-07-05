@@ -7,6 +7,9 @@ import { Stack } from "@/components/sections/Stack";
 import { Contributions } from "@/components/sections/Contributions";
 import { getSnapshot } from "@/lib/github";
 
+// Refresh the GitHub-sourced content hourly at the edge.
+export const revalidate = 3600;
+
 export default async function Home() {
   const snapshot = await getSnapshot();
 
