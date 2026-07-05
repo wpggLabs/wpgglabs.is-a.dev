@@ -1,5 +1,6 @@
 export const navLinks = [
-  { href: "#projects", label: "Projects" },
-  { href: "#stack", label: "Stack" },
-  { href: "#contact", label: "Contact" },
+  { href: "#builds", label: "Get-Builds" },
+  { href: "#languages", label: "Get-Languages" },
+  { href: "#stack", label: "Get-Stack" },
+  { href: "#contact", label: "Get-Contact" },
 ] as const;
