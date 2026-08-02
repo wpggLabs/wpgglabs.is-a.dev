@@ -270,11 +270,13 @@ npm run test:e2e  # static export plus Chromium deployment checks
 npm run verify    # lint, strict typecheck, unit tests, normal server build
 ```
 
-The workflow runs all of them, plus `npm audit`, on pull requests. Its static
-artifact deploys to GitHub Pages only from `main`; Vercel independently deploys
-the standard Next.js server build from `main` to the canonical domain. The
-browser suite currently locks down hydration with a shifted client clock,
-GitHub Pages base-path links, semantic-list focus visibility, modal inert/focus
+The workflow runs all of them, plus `npm audit`, on pull requests and on
+`main`. Its static artifact is no longer published — this repository is
+private, so GitHub Pages is unavailable and the export is built purely as a
+test fixture. Vercel deploys the standard Next.js server build from `main` to
+the canonical domain, and is the only deployment. The browser suite currently
+locks down hydration with a shifted client clock,
+base-path links, semantic-list focus visibility, modal inert/focus
 restoration, roving news tabs, legal routes/sitemap entries, and document sizing
 at the production viewport classes.
 
