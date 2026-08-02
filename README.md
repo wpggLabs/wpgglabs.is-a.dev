@@ -42,7 +42,7 @@ routes under regression cover.
 | Variable | Required | What it does |
 | --- | --- | --- |
 | `GH_PAT` | No | Raises the GitHub API rate limit. The site builds and runs fine without it, on anonymous requests. `GITHUB_TOKEN` / `GH_TOKEN` are accepted as aliases. |
-| `EXPORT_STATIC` | No | Set to `1` for the GitHub Pages static-export target. `npm run build:static` sets this for you. |
+| `EXPORT_STATIC` | No | Set to `1` for the static-export target, which CI builds and tests but no longer publishes. `npm run build:static` sets this for you. |
 | `NEXT_PUBLIC_BASE_PATH` | No | Path prefix for the static export. Used by CI as `/wpgglabs.is-a.dev`; empty on the Vercel deployment. |
 | `NEXT_PUBLIC_SITE_URL` | No | URL represented by this build; preview builds use it for canonical metadata and `noindex`. |
 
@@ -63,10 +63,15 @@ src/
     panels/            drawers: project, directory, news, about, contact
     ticker/            the two crawls
     accessibility/     skip link + the text equivalent of the scene
-  config/              projects.ts · city.ts · news-sources.ts   ← edit these
+    legal/             the shared document shell for privacy and terms
+    privacy/           privacy-specific header, layout and sections
+    ui/                small shared primitives
+  config/              projects.ts · city.ts · news-sources.ts · plate.ts   ← edit these
+  content/             per-app privacy policy content
   context/             scene preferences (motion, sound, drawers, viewport)
   hooks/               scene clock, page visibility, persisted preferences
   lib/                 github.ts · news.ts · rss.ts · project-data.ts · audio.ts
+                       homography.ts · site-url.ts · sanitize-url.ts · privacy.ts
   data/                lab news + committed GitHub/news fallbacks
   types/               project · city · news
 ```
