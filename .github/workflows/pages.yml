@@ -1,0 +1,97 @@
+name: Validate and deploy preview
+
+# The static target has no ISR, so GitHub and news data are frozen at build
+# time. The schedule below rebuilds the site so a long-lived preview does not
+# drift too far from reality.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *" # daily, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two deploys at once; let a newer push win.
+concurrency:
+  group: pages-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm audit --audit-level=low
+
+      - run: npm run lint
+
+      - run: npm run typecheck
+
+      - run: npm test
+
+      - name: Build static export
+        env:
+          EXPORT_STATIC: "1"
+          # This repo is not named `wpggLabs.github.io`, so Pages serves it as a
+          # project site under /wpgglabs.is-a.dev. Everything is prefixed accordingly.
+          NEXT_PUBLIC_BASE_PATH: /wpgglabs.is-a.dev
+          # Points canonical tags, the sitemap and the social card at the
+          # preview rather than at production. This also flips the site to
+          # noindex — see IS_CANONICAL_HOST in src/config/city.ts.
+          NEXT_PUBLIC_SITE_URL: https://wpgglabs.github.io/wpgglabs.is-a.dev
+          # Optional: lifts the GitHub API rate limit during the build. The
+          # build succeeds without it on public data alone.
+          GH_PAT: ${{ github.event_name != 'pull_request' && secrets.GH_PAT || '' }}
+        run: npm run build
+
+      - name: Install browser for deployment checks
+        run: npx playwright install --with-deps chromium
+
+      - name: Test the exported preview
+        run: npm run test:e2e:run
+
+      - name: Upload browser-test diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-diagnostics
+          path: |
+            playwright-report
+            test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: out
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

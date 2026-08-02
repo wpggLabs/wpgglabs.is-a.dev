@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { PrivacyPolicy } from "@/content/privacy/types";
+import { AppLink } from "@/context/DeploymentContext";
 
 type PrivacyHeaderProps = {
   policy: PrivacyPolicy;
@@ -8,12 +8,12 @@ type PrivacyHeaderProps = {
 export function PrivacyHeader({ policy }: PrivacyHeaderProps) {
   return (
     <header className="border-b border-white/[0.06] pb-10">
-      <Link
+      <AppLink
         href="/privacy"
         className="section-label mb-10 inline-block transition-colors hover:text-zinc-300"
       >
         Privacy index
-      </Link>
+      </AppLink>
       <p className="section-label mb-4">Privacy Policy</p>
       <h1 className="text-3xl font-medium tracking-tight text-white sm:text-4xl">
         {policy.appName}

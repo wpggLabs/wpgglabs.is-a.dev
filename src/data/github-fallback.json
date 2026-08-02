@@ -1,0 +1,64 @@
+{
+  "repos": {
+    "commonpact": {
+      "name": "CommonPact",
+      "description": "Open, profile-based coordination protocol for direct discovery, private negotiation, agreements, and portable evidence without a mandatory platform owner.",
+      "language": "Python",
+      "topics": [
+        "open-protocol",
+        "coordination",
+        "peer-to-peer",
+        "federation",
+        "interoperability",
+        "portable-evidence",
+        "protocol-design",
+        "research-rfc"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-07-12T09:23:32Z",
+      "homepage": "https://wpgglabs.github.io/CommonPact/",
+      "url": "https://github.com/wpggLabs/CommonPact",
+      "archived": false,
+      "latestRelease": null
+    },
+    "pactride": {
+      "name": "PactRide",
+      "description": "Open ride-coordination protocol and first CommonPact source profile for direct rider-driver discovery, private negotiation, pickup proof, and portable evidence.",
+      "language": "Python",
+      "topics": [
+        "open-protocol",
+        "ride-coordination",
+        "rideshare",
+        "open-mobility",
+        "driver-cooperative",
+        "peer-to-peer",
+        "privacy",
+        "research-rfc"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-07-12T09:23:33Z",
+      "homepage": "https://wpgglabs.github.io/PactRide/",
+      "url": "https://github.com/wpggLabs/PactRide",
+      "archived": false,
+      "latestRelease": null
+    }
+  },
+  "activity": [
+    {
+      "id": "push-PactRide",
+      "text": "PactRide updated",
+      "url": "https://github.com/wpggLabs/PactRide",
+      "at": "2026-07-12T09:23:33Z"
+    },
+    {
+      "id": "push-CommonPact",
+      "text": "CommonPact updated",
+      "url": "https://github.com/wpggLabs/CommonPact",
+      "at": "2026-07-12T09:23:32Z"
+    }
+  ],
+  "live": false,
+  "syncedAt": "2026-07-12T09:23:33Z"
+}

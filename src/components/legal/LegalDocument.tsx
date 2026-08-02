@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { AppLink } from "@/context/DeploymentContext";
 
 type LegalSection = {
   title: string;
@@ -22,12 +22,12 @@ export function LegalDocument({
   return (
     <article className="relative z-10 pt-28 pb-24 sm:pt-32 sm:pb-32">
       <Container className="max-w-3xl">
-        <Link
+        <AppLink
           href="/"
           className="section-label mb-12 inline-block transition-colors hover:text-zinc-400"
         >
           ← wpggLabs
-        </Link>
+        </AppLink>
 
         <header className="mb-16 border-b border-white/[0.06] pb-12">
           <p className="section-label mb-4">{type}</p>

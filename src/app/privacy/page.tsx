@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { AppLink } from "@/context/DeploymentContext";
 import { getPrivacyPolicies } from "@/lib/privacy";
 
 export const metadata: Metadata = {
@@ -24,12 +24,12 @@ export default function PrivacyIndexPage() {
   return (
     <main className="relative z-10 pt-24 pb-20 sm:pt-28 sm:pb-28">
       <Container className="max-w-4xl">
-        <Link
+        <AppLink
           href="/"
           className="section-label mb-10 inline-block transition-colors hover:text-zinc-300"
         >
           Back to main site
-        </Link>
+        </AppLink>
         <header className="border-b border-white/[0.06] pb-10">
           <p className="section-label mb-4">Legal</p>
           <h1 className="text-3xl font-medium tracking-tight text-white sm:text-4xl">
@@ -42,7 +42,7 @@ export default function PrivacyIndexPage() {
 
         <div className="mt-10 divide-y divide-white/[0.06]">
           {policies.map((policy) => (
-            <Link
+            <AppLink
               key={policy.slug}
               href={`/privacy/${policy.slug}`}
               className="group grid gap-2 py-6 sm:grid-cols-[1fr_auto] sm:items-center"
@@ -58,7 +58,7 @@ export default function PrivacyIndexPage() {
               <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-600 transition-colors group-hover:text-white">
                 Read policy
               </span>
-            </Link>
+            </AppLink>
           ))}
         </div>
       </Container>
