@@ -64,19 +64,13 @@ outline sits on the corresponding blank sign face in the image, then reload.
 The white corner dot is the mirroring check: if it appears on the right-hand
 side of a quad, that quad is wound backwards and its sign will render mirrored.
 
-## Generating one
+## Replacing one
 
-```bash
-python scripts/generate-plate.py --variant main
-```
-
-Needs `GEMINI_API_KEY` **and billing enabled** on that Google Cloud project.
-Both image models (`gemini-3-pro-image-preview` and `gemini-2.5-flash-image`)
-report a free-tier quota of `limit: 0`, so an unbilled key authenticates but
-cannot generate. Variants: `main`, `warmer`, `cooler`; `--flash` for a draft.
-
-Any other source is fine too — a commissioned matte painting, a render, a
-licensed photograph you have the rights to. It only has to meet the spec below.
+Any source works — a commissioned matte painting, a render, or a licensed
+photograph you hold the rights to. It only has to meet the spec below, and its
+provenance has to be recorded in
+[`public/city/ASSET_LICENSES.md`](../public/city/ASSET_LICENSES.md). An asset
+with no row there should be treated as unlicensed and removed.
 
 ## What the plate must contain
 
