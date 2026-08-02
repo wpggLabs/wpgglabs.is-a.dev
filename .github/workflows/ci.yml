@@ -12,6 +12,11 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Scheduled dependency tripwire. There is no Dependabot config any more, so
+  # nothing else would notice a dependency going bad between pushes: this run
+  # fails loudly on `npm audit` if one does.
+  schedule:
+    - cron: "17 6 1 * *" # 06:17 UTC on the 1st of each month
   workflow_dispatch:
 
 permissions:
