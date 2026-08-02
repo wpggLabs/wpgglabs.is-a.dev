@@ -1,21 +1,26 @@
 version: 2
+
+# Everything is grouped into a single pull request per ecosystem, monthly, so
+# this repository stays on one branch between updates instead of accumulating
+# one branch per package. Nothing is ignored: majors still arrive, they just
+# arrive inside the group rather than as a pull request each.
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
-      production-patches:
-        dependency-type: production
-        update-types:
-          - patch
-      development-patches:
-        dependency-type: development
-        update-types:
-          - patch
+      npm:
+        patterns:
+          - "*"
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns:
+          - "*"
