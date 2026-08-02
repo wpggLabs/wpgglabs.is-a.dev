@@ -2,8 +2,8 @@
 
 This repository contains **wpggLabs.is-a.dev**: a single-screen neon city where
 each project is a billboard you can walk up to and read. The standard Next.js
-build is the canonical Vercel deployment; a de-indexed static export is kept on
-GitHub Pages as an independently tested preview.
+build is the canonical Vercel deployment. The prefixed static export is still
+built and tested in CI, but it is no longer published anywhere.
 
 It is a portfolio first and a piece of atmosphere second. Every project name,
 description, metric, ticker headline and button is real HTML — nothing that
@@ -12,7 +12,6 @@ JavaScript throttled, canvas unavailable, GitHub down, audio blocked or motion
 switched off.
 
 - **Production:** https://wpggLabs.is-a.dev
-- **Static preview:** https://wpgglabs.github.io/wpgglabs.is-a.dev/
 - **Deep link to a project:** `/?project=commonpact`
 
 ### Local development
@@ -33,8 +32,10 @@ npm run test:e2e
 npm run verify
 ```
 
-`test:e2e` builds the same `/wpgglabs.is-a.dev` static export used by GitHub Pages,
-starts a local prefix-aware server, and drives Chromium over the result.
+`test:e2e` builds the prefixed `/wpgglabs.is-a.dev` static export, starts a local
+prefix-aware server, and drives Chromium over the result. The prefix is a test
+fixture — it is what keeps the `AppLink` prefix logic and the exported legal
+routes under regression cover.
 
 ### Environment variables
 
@@ -42,7 +43,7 @@ starts a local prefix-aware server, and drives Chromium over the result.
 | --- | --- | --- |
 | `GH_PAT` | No | Raises the GitHub API rate limit. The site builds and runs fine without it, on anonymous requests. `GITHUB_TOKEN` / `GH_TOKEN` are accepted as aliases. |
 | `EXPORT_STATIC` | No | Set to `1` for the GitHub Pages static-export target. `npm run build:static` sets this for you. |
-| `NEXT_PUBLIC_BASE_PATH` | No | Project-site prefix, currently `/wpgglabs.is-a.dev` for GitHub Pages. |
+| `NEXT_PUBLIC_BASE_PATH` | No | Path prefix for the static export. Used by CI as `/wpgglabs.is-a.dev`; empty on the Vercel deployment. |
 | `NEXT_PUBLIC_SITE_URL` | No | URL represented by this build; preview builds use it for canonical metadata and `noindex`. |
 
 There is nothing else to configure. No analytics keys, no CMS, no mail provider,
@@ -260,12 +261,19 @@ The standard `npm run build` deploys to the canonical Vercel project from
 `main`, preserving ISR plus the response-header CSP and security headers in
 `next.config.ts`.
 
-The repository also deploys a **de-indexed GitHub Pages preview** under
-`/wpgglabs.is-a.dev`. `.github/workflows/pages.yml` runs dependency audit, lint, strict
-type checking, unit tests, the static build and Playwright checks on pull
-requests. The same verified static build deploys only from `main`; a daily
-rebuild refreshes the baked GitHub and RSS snapshots. GitHub Pages receives the
-meta CSP that static hosting can support.
+There is **no GitHub Pages preview**. This repository is private, and Pages is
+not available for private repositories on the current plan, so the previous
+preview under `/wpggLabs` did not survive the move out of the profile repo.
+
+`.github/workflows/ci.yml` still runs the full gate on pushes and pull
+requests — dependency audit, lint, strict type checking, unit tests, the
+prefixed static build and the Playwright checks over it — it just does not
+publish the result.
+
+To restore the preview: make this repository public, enable Pages with
+**GitHub Actions** as the source, then re-add the `configure-pages` and
+`upload-pages-artifact` steps and the `deploy` job. The workflow header notes
+the same.
 
 The `postcss` and `sharp` entries under `overrides` in `package.json` are
 intentional security pins for transitive versions that Next.js 16.2.12 otherwise

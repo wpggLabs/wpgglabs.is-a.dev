@@ -1,23 +1,25 @@
-name: Validate and deploy preview
+name: Validate
 
-# The static target has no ISR, so GitHub and news data are frozen at build
-# time. The schedule below rebuilds the site so a long-lived preview does not
-# drift too far from reality.
+# This repository is private, and GitHub Pages is not available for private
+# repositories on the current plan, so there is no Pages preview to deploy.
+# Vercel owns deployment; this workflow validates only.
+#
+# To restore the de-indexed Pages preview: make the repository public, enable
+# Pages with "GitHub Actions" as the source, then re-add the
+# configure-pages/upload-pages-artifact steps and the deploy job.
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-  schedule:
-    - cron: "17 6 * * *" # daily, 06:17 UTC
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Never run two deploys at once; let a newer push win.
+# Never run two validations at once; let a newer push win.
 concurrency:
-  group: pages-${{ github.event.pull_request.number || github.ref }}
+  group: validate-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -44,12 +46,10 @@ jobs:
       - name: Build static export
         env:
           EXPORT_STATIC: "1"
-          # This repo is not named `wpggLabs.github.io`, so Pages serves it as a
-          # project site under /wpgglabs.is-a.dev. Everything is prefixed accordingly.
+          # The prefixed static export is still built and exercised, because it
+          # is what covers the AppLink prefix logic and the legal-route export.
+          # These two values are test fixtures now, not a published location.
           NEXT_PUBLIC_BASE_PATH: /wpgglabs.is-a.dev
-          # Points canonical tags, the sitemap and the social card at the
-          # preview rather than at production. This also flips the site to
-          # noindex — see IS_CANONICAL_HOST in src/config/city.ts.
           NEXT_PUBLIC_SITE_URL: https://wpgglabs.github.io/wpgglabs.is-a.dev
           # Optional: lifts the GitHub API rate limit during the build. The
           # build succeeds without it on public data alone.
@@ -72,26 +72,3 @@ jobs:
             test-results
           if-no-files-found: ignore
           retention-days: 7
-
-      - uses: actions/configure-pages@v5
-        if: github.event_name != 'pull_request'
-
-      - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
-        with:
-          path: out
-
-  deploy:
-    if: github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4

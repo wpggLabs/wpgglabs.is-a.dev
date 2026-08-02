@@ -47,7 +47,7 @@ export function PrivacyLayout({ policy }: PrivacyLayoutProps) {
         <footer className="mt-16 border-t border-white/[0.06] pt-8">
           <div className="flex flex-col gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-500 sm:flex-row sm:items-center sm:gap-6">
             <a
-              href="https://github.com/wpggLabs/wpgglabs.is-a.dev"
+              href="https://github.com/wpggLabs"
               className="transition-colors hover:text-white"
             >
               GitHub
