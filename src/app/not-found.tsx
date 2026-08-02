@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AppLink } from "@/context/DeploymentContext";
 
 export default function NotFound() {
   return (
@@ -15,12 +15,12 @@ export default function NotFound() {
         <p className="mt-1 text-[12px] text-[var(--faint)]">
           # 404 — i probably renamed it, deleted it, or never finished it. classic.
         </p>
-        <Link
+        <AppLink
           href="/"
           className="mt-6 inline-block text-[13px] text-[var(--prompt)] transition-opacity hover:opacity-80"
         >
           &gt; cd ~
-        </Link>
+        </AppLink>
       </div>
     </main>
   );

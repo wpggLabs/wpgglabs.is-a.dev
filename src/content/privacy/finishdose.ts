@@ -1,86 +1,67 @@
 import type { PrivacyPolicy } from "./types";
 
+/** Synchronized from FinishDose's `public/privacy.html` release policy. */
 export const finishdosePrivacy: PrivacyPolicy = {
   slug: "finishdose",
   appName: "FinishDose",
   title: "FinishDose Privacy Policy",
   description:
-    "Privacy policy for FinishDose by wpggLabs, covering offline local storage, notifications, internet usage, third-party services, and data sharing.",
-  lastUpdated: "May 2026",
+    "Privacy policy for FinishDose by wpggLabs, covering local medication-course storage, reminders, optional photos, App Lock, portable backups, and deletion.",
+  lastUpdated: "July 22, 2026",
   overview:
-    "FinishDose is designed to be simple, private, and fully offline.",
+    "FinishDose is a private, local-first companion for tracking finite medication courses. It does not require an account and does not send medication-course data to a FinishDose server.",
   sections: [
     {
-      id: "overview",
-      title: "1. Overview",
+      id: "data-stored-on-device",
+      title: "Data Stored on Your Device",
       paragraphs: [
-        "FinishDose does not require an account and does not collect personal data on a server. All information you enter stays on your device.",
+        "FinishDose stores course names, dose instructions, schedules, dose logs, local household profile labels, preferences, optional pronunciations, and optional medicine reference photos in private app storage on your device.",
       ],
     },
     {
-      id: "data-storage",
-      title: "2. Data Storage",
+      id: "permissions",
+      title: "Permissions",
       paragraphs: [
-        "All app data is stored locally on your device using your device's storage. This may include medicine course details such as name, dosage, and schedule, reminder times, and progress tracking.",
-        "This data is never transmitted to any external server.",
+        "Notifications and exact alarms are requested only when you enable reminders or test one. Camera access is requested only when you choose to take an optional medicine reference photo.",
+        "Biometric authentication is requested only when you enable App Lock. Authentication is handled by the operating system; FinishDose never receives or stores biometric data.",
+        "FinishDose does not request photo-library, general device-storage, microphone, location, contacts, health-record, or advertising-tracking access. It does not currently connect to Apple Health or Health Connect.",
       ],
     },
     {
-      id: "notifications",
-      title: "3. Notifications",
+      id: "backups-and-sharing",
+      title: "Backups and Sharing",
       paragraphs: [
-        "FinishDose uses local device notifications to remind you to take your medicine.",
-        "Notifications are generated on your device. No remote push notifications are used, and no background servers or tracking systems are involved.",
+        "You can export a portable JSON backup containing courses, dose history, profiles, settings, and embedded reference photos. Backup files are not encrypted.",
+        "You choose where to save or share a backup and should use a private destination you trust. Restores are validated before they replace current local data.",
       ],
     },
     {
-      id: "internet-usage",
-      title: "4. Internet Usage",
+      id: "collection-sale-advertising",
+      title: "Collection, Sale, and Advertising",
       paragraphs: [
-        "FinishDose does not require an internet connection to function.",
-        "The app does not send data over the internet. Any network-related permissions present on Android come from system libraries and are not used to transmit user data.",
+        "FinishDose does not collect, sell, rent, or use medication data for advertising, analytics, profiling, or cross-app tracking. The app has no advertising SDK and no FinishDose cloud account.",
       ],
     },
     {
-      id: "third-party-services",
-      title: "5. Third-Party Services",
+      id: "security-and-deletion",
+      title: "Security and Deletion",
       paragraphs: [
-        "FinishDose does not use analytics services, advertising SDKs, tracking tools, or external APIs.",
+        "Device sandboxing protects local app data, but FinishDose uses AsyncStorage and is not an encrypted medical-data vault. App Lock controls access to the interface and does not encrypt the underlying store.",
+        "You can delete individual courses or clear all FinishDose data from Settings.",
       ],
     },
     {
-      id: "data-sharing",
-      title: "6. Data Sharing",
+      id: "medical-boundary",
+      title: "Medical Boundary",
       paragraphs: [
-        "FinishDose does not sell, share, or transfer any user data.",
-      ],
-    },
-    {
-      id: "security",
-      title: "7. Security",
-      paragraphs: [
-        "Since all data remains on your device, your data security depends on your device's own security settings.",
-      ],
-    },
-    {
-      id: "childrens-privacy",
-      title: "8. Children's Privacy",
-      paragraphs: [
-        "FinishDose does not knowingly collect personal information from anyone, including children.",
-      ],
-    },
-    {
-      id: "changes-to-this-policy",
-      title: "9. Changes to This Policy",
-      paragraphs: [
-        "This policy may be updated in future versions of the app. Any changes will be reflected on this page.",
+        "FinishDose is a reminder and tracking tool, not a medical device. It does not diagnose, prescribe, check interactions, or replace advice from a qualified professional.",
       ],
     },
     {
       id: "contact",
-      title: "10. Contact",
+      title: "Contact",
       paragraphs: [
-        "For support or questions, email wpggLabs at wpgglabs@gmail.com.",
+        "For privacy questions, contact wpggLabs at wpgglabs@gmail.com.",
       ],
     },
   ],

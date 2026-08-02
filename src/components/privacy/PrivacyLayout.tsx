@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import type { PrivacyPolicy } from "@/content/privacy/types";
+import { AppLink } from "@/context/DeploymentContext";
 import { PrivacyHeader } from "./PrivacyHeader";
 import { PrivacySection } from "./PrivacySection";
 
@@ -47,7 +47,7 @@ export function PrivacyLayout({ policy }: PrivacyLayoutProps) {
         <footer className="mt-16 border-t border-white/[0.06] pt-8">
           <div className="flex flex-col gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-500 sm:flex-row sm:items-center sm:gap-6">
             <a
-              href="https://github.com/wpggLabs/wpgglabs"
+              href="https://github.com/wpggLabs/wpgglabs.is-a.dev"
               className="transition-colors hover:text-white"
             >
               GitHub
@@ -58,9 +58,9 @@ export function PrivacyLayout({ policy }: PrivacyLayoutProps) {
             >
               Email
             </a>
-            <Link href="/" className="transition-colors hover:text-white">
+            <AppLink href="/" className="transition-colors hover:text-white">
               Back to main site
-            </Link>
+            </AppLink>
           </div>
         </footer>
       </Container>
