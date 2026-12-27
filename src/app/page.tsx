@@ -9,7 +9,7 @@ export default function HomePage() {
       <noscript>
         <main className="bc-noscript">
           <h1>wpggLabs</h1>
-          <p>Somewhere on the internet. Enable JavaScript for the scrolling broadcast sequence.</p>
+          <p>Somewhere on the internet. Enable JavaScript for the interactive broadcast.</p>
           <ul>
             {PUBLIC_LINKS.map((link) => (
               <li key={link.href}>

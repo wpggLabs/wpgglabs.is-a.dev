@@ -1,12 +1,7 @@
 name: Validate
 
-# This repository is private, and GitHub Pages is not available for private
-# repositories on the current plan, so there is no Pages preview to deploy.
-# Vercel owns deployment; this workflow validates only.
-#
-# To restore the de-indexed Pages preview: make the repository public, enable
-# Pages with "GitHub Actions" as the source, then re-add the
-# configure-pages/upload-pages-artifact steps and the deploy job.
+# Vercel owns canonical production deployment from `main`.
+# This workflow validates pushes, pull requests, and monthly dependency audits.
 on:
   push:
     branches: [main]
@@ -51,14 +46,9 @@ jobs:
       - name: Build static export
         env:
           EXPORT_STATIC: "1"
-          # The prefixed static export is still built and exercised, because it
-          # is what covers the AppLink prefix logic and the legal-route export.
-          # These two values are test fixtures now, not a published location.
+          # Fixture prefix covering AppLink prefixing and static legal-route export.
           NEXT_PUBLIC_BASE_PATH: /wpgglabs.is-a.dev
           NEXT_PUBLIC_SITE_URL: https://wpgglabs.github.io/wpgglabs.is-a.dev
-          # Optional: lifts the GitHub API rate limit during the build. The
-          # build succeeds without it on public data alone.
-          GH_PAT: ${{ github.event_name != 'pull_request' && secrets.GH_PAT || '' }}
         run: npm run build
 
       - name: Install browser for deployment checks

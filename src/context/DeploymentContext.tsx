@@ -26,9 +26,8 @@ export function buildStaticHref(href: string, basePath: string): string {
   const alreadyPrefixed = base && (path === base || path.startsWith(`${base}/`));
   let resolved = alreadyPrefixed ? path : `${base}${path}`;
 
-  // The Pages export uses trailingSlash so every route maps to a directory
-  // index. Preserve root and file-like paths, and never put the slash after a
-  // query or hash.
+  // Static exports use trailingSlash so every route maps to a directory index.
+  // Preserve root and file-like paths, and never place a slash after ? or #.
   const lastSegment = resolved.split("/").at(-1) ?? "";
   if (resolved !== "/" && !resolved.endsWith("/") && !lastSegment.includes(".")) {
     resolved += "/";
@@ -56,9 +55,9 @@ export function DeploymentProvider({
 type AppLinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & { href: string };
 
 /**
- * Internal navigation that respects both deployment targets. GitHub Pages has
- * no RSC rewrite layer, so static builds use a full native navigation instead
- * of Next's client prefetcher. Server builds keep normal Next navigation.
+ * Internal navigation that supports both build targets. Static exports have no
+ * RSC rewrite layer, so they use native anchor navigation; server builds keep
+ * standard Next.js client navigation.
  */
 export function AppLink({ href, children, ...props }: AppLinkProps) {
   const deployment = useContext(DeploymentContext);
