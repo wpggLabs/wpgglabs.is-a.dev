@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/config/city";
+import { SITE_URL } from "@/config/site";
 import { getTermsSlugs } from "@/data/legal-content";
 import { getPrivacyPolicies } from "@/lib/privacy";
 

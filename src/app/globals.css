@@ -2,748 +2,826 @@
 @import "./tokens.css";
 
 @theme inline {
-  --color-background: var(--night-0);
-  --color-foreground: var(--ink);
-  --color-ink: var(--ink);
-  --color-ink-dim: var(--ink-dim);
-  --color-ink-faint: var(--ink-faint);
-  --color-rule: var(--rule);
-  --font-sans: var(--font-body);
-  --font-mono: var(--font-mono);
+  --color-background: var(--bc-bg);
+  --color-foreground: var(--bc-paper);
+  --color-ink: var(--bc-paper);
+  --color-ink-dim: var(--bc-ash);
+  --color-ink-faint: var(--bc-muted);
+  --color-rule: var(--bc-rule);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-ibm-plex-mono);
 }
 
-/* ══════════════════════════════════════════════════════════════
-   Base
-   ══════════════════════════════════════════════════════════════ */
+/* ── Base ──────────────────────────────────────────────────────── */
 
 html {
-  background: var(--night-0);
+  background: var(--bc-bg);
+  color: var(--bc-paper);
   color-scheme: dark;
+  overflow-x: clip;
+  overscroll-behavior-y: contain;
 }
 
 body {
-  background: var(--night-0);
-  color: var(--ink);
-  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  margin: 0;
+  background: var(--bc-bg);
+  color: var(--bc-paper);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--neon-cyan);
-  color: var(--night-0);
+  background: var(--bc-paper);
+  color: var(--bc-bg);
 }
 
-:where(a, button, [tabindex]):focus-visible {
-  outline: 2px solid var(--neon-cyan);
-  outline-offset: 3px;
-  border-radius: 2px;
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 1.5px solid var(--bc-paper);
+  outline-offset: 4px;
 }
 
-/* The scene's complete text equivalent is compact in the document until it is
-   explicitly targeted or receives keyboard focus. At that point it becomes a
-   real reading surface, so none of its links can ever receive invisible focus. */
-.semantic-project-list {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
-.semantic-project-list:target,
-.semantic-project-list:focus-within {
-  position: fixed;
-  inset: clamp(12px, 3vw, 36px);
-  z-index: var(--z-skip);
-  width: auto;
-  height: auto;
-  margin: 0;
-  padding: clamp(20px, 4vw, 48px);
-  overflow: auto;
-  clip: auto;
-  clip-path: none;
-  white-space: normal;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-lg);
-  background: var(--panel-solid);
-  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.82);
-}
-
-.semantic-project-list h2 {
-  margin-top: 1.75rem;
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.75rem, 5vw, 3.5rem);
-  line-height: 1;
-  color: var(--ink);
-}
-
-.semantic-project-list h3 {
-  margin-top: 1.4rem;
-  font-size: 1.05rem;
-  color: var(--ink);
-}
-
-.semantic-project-list p,
-.semantic-project-list li {
-  margin-top: 0.45rem;
-  max-width: 72ch;
-  line-height: 1.55;
-  color: var(--ink-dim);
-}
-
-.semantic-project-list a {
-  color: var(--neon-cyan);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.semantic-project-list__return {
-  display: inline-flex;
-  border: 1px solid var(--rule-strong);
-  border-radius: 5px;
-  padding: 0.65rem 0.9rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-/* Used by the legal / privacy pages ported from the previous site. */
+/* Utility classes retained by legal routes */
 .section-label {
-  font-size: 0.625rem;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--bc-muted);
 }
 
 .text-balance {
   text-wrap: balance;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   Stage — one 16:9 scene, scaled to fit, letterboxed
-   ══════════════════════════════════════════════════════════════ */
+/* ── Single-screen retro television shell ──────────────────────── */
 
-.city-viewport {
+.tv-shell {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--bc-bg);
+  overflow-x: clip;
+}
+
+/* Subtle CRT scanlines, analog grain & tube vignette */
+.tv-crt-glass {
   position: fixed;
   inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0) 0px,
+      rgba(255, 255, 255, 0) 2px,
+      rgba(0, 0, 0, 0.18) 2px,
+      rgba(0, 0, 0, 0.18) 3px
+    ),
+    radial-gradient(ellipse 96% 96% at 50% 50%, transparent 56%, rgba(0, 0, 0, 0.6) 100%);
+  opacity: 0.42;
+}
+
+.tv-film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 41;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.tv-fx-snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  background:
+    repeating-linear-gradient(0deg, rgba(236, 231, 218, 0.1) 0 1px, transparent 1px 4px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.95 0.35' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: auto, 240px 160px;
+  mix-blend-mode: screen;
+  animation: tv-snow-flash 220ms linear forwards;
+}
+
+@keyframes tv-snow-flash {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* One-shot subtle CRT power-on line */
+.tv-crt-boot {
+  position: fixed;
+  inset: 0;
+  background: var(--bc-bg);
+  z-index: 90;
   display: grid;
   place-items: center;
-  overflow: hidden;
-  background: var(--night-0);
-  /* The page itself never scrolls: nothing is in normal flow. */
-}
-
-.city-stage {
-  position: relative;
-  width: min(100vw, calc(100dvh * 16 / 9));
-  height: min(100dvh, calc(100vw * 9 / 16));
-  overflow: hidden;
-  container-type: size;
-  container-name: stage;
-  perspective: var(--scene-perspective);
-  perspective-origin: var(--vp-x) var(--vp-y);
-  transform-style: preserve-3d;
-  contain: layout paint style;
-}
-
-/* On tall/narrow screens the mobile scene fills the viewport instead. */
-.city-stage[data-viewport="mobile"] {
-  width: 100vw;
-  height: 100dvh;
-  perspective: none;
-}
-
-.layer {
-  position: absolute;
-  inset: 0;
   pointer-events: none;
+  animation: tv-boot-fade 0.85s var(--bc-ease) forwards;
 }
 
-.layer > * {
-  pointer-events: auto;
-}
-
-/* ══════════════════════════════════════════════════════════════
-   Perspective walls
-   ══════════════════════════════════════════════════════════════ */
-
-/* Full-height building masses running from the frame edge to the vanishing
-   point. They meet near the centre, so the canyon closes and there is no empty
-   black middle — the only sky is the wedge above the far end of the street. */
-/* The plane stops at the pavement rather than running to the bottom of the
-   frame. Its base line is what becomes the kerb once perspective converges it
-   toward the vanishing point — and everything below that line is road, which is
-   the only reason the street is visible at all. */
-.wall {
-  position: absolute;
-  top: 0;
-  height: 82%;
-  width: 52%;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-}
-
-.wall-left {
-  left: 0;
-  transform-origin: left center;
-  transform: rotateY(var(--wall-rotation));
-}
-
-.wall-right {
-  right: 0;
-  transform-origin: right center;
-  transform: rotateY(calc(var(--wall-rotation) * -1));
-}
-
-/* Atmospheric haze — the one thing CSS perspective can't do for us. */
-.haze {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(180deg, #0a1024 0%, #070c1a 100%);
-  opacity: calc(var(--depth, 0) * 0.62);
-}
-
-/* ══════════════════════════════════════════════════════════════
-   Neon
-   ══════════════════════════════════════════════════════════════ */
-
-.neon-text {
-  color: #fff;
-  text-shadow:
-    0 0 1px #fff,
-    0 0 5px color-mix(in srgb, var(--accent) 85%, transparent),
-    0 0 16px color-mix(in srgb, var(--accent) 55%, transparent),
-    0 0 38px color-mix(in srgb, var(--accent) 28%, transparent);
-}
-
-.neon-tube {
-  color: color-mix(in srgb, var(--accent) 30%, #fff);
-  text-shadow:
-    0 0 2px #fff,
-    0 0 7px var(--accent),
-    0 0 20px color-mix(in srgb, var(--accent) 60%, transparent);
-}
-
-/* A sign that is switched off — dim glass, no halo. */
-.neon-dim {
-  color: color-mix(in srgb, var(--accent) 34%, #2a3149);
-  text-shadow: none;
-}
-
-.neon-frame {
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  box-shadow:
-    0 0 5px color-mix(in srgb, var(--accent) 42%, transparent),
-    0 0 20px color-mix(in srgb, var(--accent) 22%, transparent),
-    inset 0 0 14px color-mix(in srgb, var(--accent) 12%, transparent);
-}
-
-/* Warm bulb border for marquee panels. */
-.marquee-bulbs {
-  --bulb-size: 4px;
-  --bulb-gap: 14px;
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at center, var(--bulb) 38%, transparent 42%) 0 0 / var(--bulb-gap) 100%
-      repeat-x,
-    radial-gradient(circle at center, var(--bulb) 38%, transparent 42%) 0 100% / var(--bulb-gap)
-      100% repeat-x;
-  background-size: var(--bulb-gap) var(--bulb-size), var(--bulb-gap) var(--bulb-size);
-  background-position:
-    0 1px,
-    0 calc(100% - 1px);
-  background-repeat: repeat-x, repeat-x;
-  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--bulb) 70%, transparent));
-  opacity: 0.92;
-}
-
-/* ══════════════════════════════════════════════════════════════
-   Billboards
-   ══════════════════════════════════════════════════════════════ */
-
-/* A sign bolted to a building, not a card floating over one: opaque enamel
-   panel, hard edges, a bright hairline where the top catches the light, and a
-   drop shadow onto the facade behind it. */
-.billboard {
-  position: absolute;
-  display: block;
-  text-align: left;
-  border-radius: 2px;
-  background:
-    linear-gradient(178deg, #171c2b 0%, #0c111d 18%, #070a12 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 0 0 1px rgba(0, 0, 0, 0.6),
-    6px 8px 22px rgba(0, 0, 0, 0.75);
-  transition:
-    transform var(--dur-med) var(--ease-out),
-    filter var(--dur-med) var(--ease-out);
-  will-change: transform;
-}
-
-.billboard:hover,
-.billboard:focus-visible {
-  transform: translateZ(22px);
-  filter: brightness(1.2);
-}
-
-/* The tube itself: a bright core with two halos, drawn as a real border rather
-   than a 1px hairline so it reads as bent glass. */
-.tube {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border: 2px solid color-mix(in srgb, var(--accent) 92%, white);
-  border-radius: 2px;
-  box-shadow:
-    0 0 3px color-mix(in srgb, var(--accent) 95%, transparent),
-    0 0 10px color-mix(in srgb, var(--accent) 75%, transparent),
-    0 0 26px color-mix(in srgb, var(--accent) 45%, transparent),
-    0 0 58px color-mix(in srgb, var(--accent) 22%, transparent),
-    inset 0 0 12px color-mix(in srgb, var(--accent) 28%, transparent);
-}
-
-/* Light thrown from a sign onto the wall it is mounted on. Deliberately
-   generous — the spill between signs is most of what makes a neon street look
-   lit rather than a set of glowing rectangles on a dark board. */
-.sign-spill {
-  position: absolute;
-  inset: -80% -55%;
-  pointer-events: none;
-  z-index: -1;
-  mix-blend-mode: screen;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--accent) 62%, transparent),
-    color-mix(in srgb, var(--accent) 22%, transparent) 44%,
-    transparent 76%
-  );
-  filter: blur(22px);
-}
-
-/* Angled struts holding the sign off the facade. */
-.sign-bracket {
-  position: absolute;
-  width: 3px;
-  background: linear-gradient(180deg, #2b3450, #10141f);
-  box-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
-}
-
-/* A street object standing on wet pavement throws a long vertical smear of its
-   own colour down toward the viewer. Cheaper than mirroring the artwork, and
-   at this scale it reads the same. */
-.object-reflection {
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  transform: translateX(-50%);
-  pointer-events: none;
-  mix-blend-mode: screen;
-  filter: blur(7px);
-}
-
-/* ── sign formats ──────────────────────────────────────────────── */
-
-/* Painted board: heavy metal frame with a lit top rail. */
-.sign-board {
-  border: 2px solid #232c44;
-  background:
-    linear-gradient(178deg, #1b2133 0%, #0d121f 20%, #080b13 100%);
-}
-
-/* Theatre marquee: warm inside, bulbs all the way round. */
-.sign-marquee {
-  border: 3px solid color-mix(in srgb, var(--bulb) 55%, transparent);
-  background: radial-gradient(
-    130% 100% at 50% 0%,
-    rgba(96, 56, 20, 0.5),
-    rgba(16, 12, 22, 0.92) 62%,
-    rgba(7, 6, 12, 0.96)
-  );
-  box-shadow:
-    0 0 20px color-mix(in srgb, var(--bulb) 34%, transparent),
-    0 0 56px color-mix(in srgb, var(--bulb) 16%, transparent),
-    inset 0 0 26px rgba(255, 190, 110, 0.14);
-}
-
-.marquee-bulbs-all {
-  background:
-    radial-gradient(circle at center, var(--bulb) 38%, transparent 42%) 0 1px / var(--bulb-gap)
-      var(--bulb-size) repeat-x,
-    radial-gradient(circle at center, var(--bulb) 38%, transparent 42%) 0 calc(100% - 1px) /
-      var(--bulb-gap) var(--bulb-size) repeat-x,
-    radial-gradient(circle at center, var(--bulb) 38%, transparent 42%) 1px 0 / var(--bulb-size)
-      var(--bulb-gap) repeat-y,
-    radial-gradient(circle at center, var(--bulb) 38%, transparent 42%) calc(100% - 1px) 0 /
-      var(--bulb-size) var(--bulb-gap) repeat-y;
-}
-
-/* Vertical blade and projecting signs: narrow, double-sided, hard edged. */
-.sign-blade,
-.sign-projecting {
-  border-radius: 1px;
-  background: linear-gradient(90deg, #10141f, #070a11 60%, #0c111c);
-}
-
-/* Shop fascia strip: lit from below rather than framed. */
-.sign-strip {
-  border-radius: 1px;
-  background: linear-gradient(180deg, #10151f 0%, #080b12 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 3px 5px 14px rgba(0, 0, 0, 0.7);
-}
-
-.tube-underline {
-  position: absolute;
-  left: 4%;
-  right: 4%;
-  bottom: 0;
+.tv-crt-boot-line {
+  width: 100%;
   height: 2px;
-  pointer-events: none;
-  background: color-mix(in srgb, var(--accent) 92%, white);
-  box-shadow:
-    0 0 4px var(--accent),
-    0 0 14px color-mix(in srgb, var(--accent) 70%, transparent),
-    0 0 34px color-mix(in srgb, var(--accent) 35%, transparent);
+  background: var(--bc-paper);
+  box-shadow: 0 0 24px rgba(236, 231, 218, 0.65);
+  animation: tv-boot-line 0.85s var(--bc-ease) forwards;
 }
 
-/* Square LED panel and curved corner screen. */
-.sign-square,
-.sign-curved {
-  background: linear-gradient(170deg, #121826, #070a12);
+@keyframes tv-boot-line {
+  0% {
+    transform: scaleX(0) scaleY(1);
+    opacity: 0;
+  }
+  28% {
+    transform: scaleX(1) scaleY(1.2);
+    opacity: 1;
+  }
+  62% {
+    transform: scaleX(1) scaleY(220);
+    opacity: 0.14;
+  }
+  100% {
+    transform: scaleX(1) scaleY(420);
+    opacity: 0;
+  }
 }
 
-.sign-curved {
-  border-radius: 3px 22px 22px 3px;
+@keyframes tv-boot-fade {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
-.wall-right .sign-curved {
-  border-radius: 22px 3px 3px 22px;
+/* ── Header ────────────────────────────────────────────────────── */
+
+.tv-header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: clamp(16px, 2.8vh, 26px) clamp(20px, 4vw, 44px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
 }
 
-/* Cylinder shading + pixel grid, so a screen reads as a screen. */
-.screen-shade {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 22%, transparent 74%, rgba(0, 0, 0, 0.5)),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px);
-}
-
-/* Rooftop sign: open steel frame standing on the roofline. */
-.sign-rooftop {
-  background: linear-gradient(178deg, #161c2c 0%, #0b0f1a 100%);
-  border: 2px solid #2a3450;
-}
-
-.rooftop-legs {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 100%;
-  height: 46%;
-  pointer-events: none;
-}
-
-.rooftop-legs > span {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg, #313c5c, rgba(10, 14, 26, 0));
-}
-.rooftop-legs > span:nth-child(1) {
-  left: 4%;
-  transform: skewX(7deg);
-}
-.rooftop-legs > span:nth-child(2) {
-  left: 34%;
-  transform: skewX(3deg);
-}
-.rooftop-legs > span:nth-child(3) {
-  left: 64%;
-  transform: skewX(-3deg);
-}
-.rooftop-legs > span:nth-child(4) {
-  right: 4%;
-  transform: skewX(-7deg);
-}
-
-.billboard .hit-label {
-  opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-out);
-}
-
-.billboard:hover .hit-label,
-.billboard:focus-visible .hit-label {
-  opacity: 1;
-}
-
-/* ══════════════════════════════════════════════════════════════
-   Tickers
-   ══════════════════════════════════════════════════════════════ */
-
-.ticker-track {
+.tv-brand {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
+  color: var(--bc-paper);
+}
+
+.tv-brand-name {
   white-space: nowrap;
-  animation: ticker-scroll var(--ticker-duration, 60s) linear infinite;
-  will-change: transform;
 }
 
-@keyframes ticker-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+.tv-led {
+  width: 6px;
+  height: 6px;
+  background: var(--bc-sage);
+  animation: tv-led-pulse 4.5s ease-in-out infinite;
 }
 
-.ticker-track:hover {
-  animation-play-state: paused;
-}
-
-/* ══════════════════════════════════════════════════════════════
-   Traffic, pedestrians, atmosphere
-   ══════════════════════════════════════════════════════════════ */
-
-/* Movers ride a full-stage-width track, so these percentages are percentages of
-   the stage rather than of the small element being moved. Mirroring for
-   right-to-left travel lives on the artwork inside, never on the track. */
-@keyframes drive-right {
-  from {
-    transform: translate3d(-16%, 0, 0);
-  }
-  to {
-    transform: translate3d(116%, 0, 0);
-  }
-}
-
-@keyframes drive-left {
-  from {
-    transform: translate3d(116%, 0, 0);
-  }
-  to {
-    transform: translate3d(-16%, 0, 0);
-  }
-}
-
-@keyframes walk-right {
-  from {
-    transform: translate3d(-6%, 0, 0);
-  }
-  to {
-    transform: translate3d(106%, 0, 0);
-  }
-}
-
-@keyframes walk-left {
-  from {
-    transform: translate3d(106%, 0, 0);
-  }
-  to {
-    transform: translate3d(-6%, 0, 0);
-  }
-}
-
-@keyframes bob {
+@keyframes tv-led-pulse {
   0%,
   100% {
-    transform: translateY(0);
+    opacity: 0.5;
   }
   50% {
-    transform: translateY(-1.4%);
+    opacity: 1;
   }
 }
 
-@keyframes steam-rise {
+/* ── Main single-screen stage ──────────────────────────────────── */
+
+.tv-main {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2.5vh, 28px) clamp(20px, 5vw, 56px) clamp(28px, 4.5vh, 48px);
+  width: 100%;
+  min-width: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.tv-frame {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  will-change: transform, opacity, clip-path;
+}
+
+.tv-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.6vh, 24px);
+}
+
+.tv-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bc-art {
+  width: clamp(92px, 14vh, 138px);
+  height: auto;
+  display: block;
+}
+
+.bc-art-sm {
+  width: clamp(72px, 11vh, 108px);
+  height: auto;
+  display: block;
+}
+
+.bc-art-full {
+  width: clamp(92px, 15vh, 136px);
+  height: auto;
+  display: block;
+}
+
+.bc-star {
+  width: 48px;
+  height: 48px;
+  display: block;
+}
+
+.bc-blink {
+  animation: tv-blink 1.15s steps(1, end) infinite;
+}
+
+@keyframes tv-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.tv-quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.65rem, 3.6vw, 2.95rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--bc-paper);
+  text-wrap: balance;
+  cursor: text;
+}
+
+.tv-quote.tv-compact {
+  font-size: clamp(1.45rem, 2.8vw, 2.3rem);
+  line-height: 1.24;
+}
+
+.tv-quote.tv-humor {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 3.8vw, 3rem);
+  letter-spacing: -0.026em;
+  line-height: 1.12;
+}
+
+.tv-subtext {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 1vw, 0.9rem);
+  line-height: 1.55;
+  color: var(--bc-ash);
+  max-width: 48ch;
+  text-wrap: balance;
+}
+
+.tv-attribution {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--bc-ash);
+}
+
+.tv-attribution-row {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tv-attribution strong,
+.tv-author {
+  font-weight: 500;
+  color: var(--bc-paper-soft);
+}
+
+.tv-source-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.tv-source-toggle {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--bc-rule-strong);
+  background: transparent;
+  color: var(--bc-muted);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 11px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 160ms var(--bc-ease), color 160ms var(--bc-ease), border-color 160ms var(--bc-ease);
+}
+
+.tv-source-toggle:hover,
+.tv-source-toggle:focus-visible,
+.tv-source-toggle[aria-expanded="true"] {
+  opacity: 1;
+  color: var(--bc-paper);
+  border-color: var(--bc-paper);
+}
+
+.tv-source-pop {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(320px, calc(100vw - 40px));
+  background: #121210;
+  border: 1px solid var(--bc-rule-strong);
+  padding: 10px 14px;
+  text-align: center;
+  z-index: 50;
+  cursor: default;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.tv-source-pop-work {
+  font-size: 11.5px;
+  color: var(--bc-paper);
+}
+
+.tv-source-pop-work a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(236, 231, 218, 0.35);
+}
+
+.tv-source-pop-work a:hover {
+  text-decoration-color: var(--bc-paper);
+}
+
+.tv-source-pop-meta {
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: var(--bc-muted);
+  line-height: 1.45;
+}
+
+.tv-hint {
+  position: absolute;
+  bottom: clamp(10px, 2vh, 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--bc-muted);
+  opacity: 0.5;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 420ms var(--bc-ease);
+}
+
+.tv-hint-hidden {
+  opacity: 0;
+}
+
+/* ── Intermission 404/503 card ─────────────────────────────────── */
+
+.tv-bumper,
+.bc-bumper {
+  border: 1px solid var(--bc-rule-strong);
+  background: #0d0d0b;
+  padding: clamp(28px, 5vw, 52px) clamp(22px, 5vw, 48px);
+  max-width: 600px;
+  width: 100%;
+  position: relative;
+  text-align: center;
+}
+
+.tv-bumper::before,
+.bc-bumper::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(236, 231, 218, 0.1);
+  pointer-events: none;
+}
+
+.tv-error-tag,
+.bc-error-tag {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bc-oxide);
+}
+
+.tv-bumper-sub,
+.bc-bumper-sub {
+  margin: 12px auto 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  color: var(--bc-paper-soft);
+}
+
+.tv-retry-btn,
+.bc-retry-btn {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 20px;
+  border: 1px solid var(--bc-rule-strong);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--bc-paper);
+  background: transparent;
+  cursor: pointer;
+  transition: background 180ms var(--bc-ease), color 180ms var(--bc-ease);
+}
+
+.tv-retry-btn:hover,
+.bc-retry-btn:hover {
+  background: var(--bc-paper);
+  color: var(--bc-bg);
+}
+
+.tv-retry-msg {
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--bc-amber);
+}
+
+/* ── Permanent minimal bottom navigation ───────────────────────── */
+
+.tv-footer {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding: clamp(14px, 2.4vh, 22px) clamp(20px, 4vw, 44px);
+  border-top: 1px solid var(--bc-rule);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--bc-ash);
+}
+
+.tv-ext-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 0;
+}
+
+.tv-ext-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.tv-ext-sep {
+  margin-inline: 12px;
+  color: var(--bc-muted);
+  opacity: 0.6;
+  user-select: none;
+}
+
+.tv-ext-links a {
+  color: var(--bc-paper);
+  white-space: nowrap;
+  transition: opacity 180ms var(--bc-ease);
+}
+
+.tv-ext-links a:hover {
+  opacity: 0.72;
+}
+
+.tv-legal-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 11px;
+  color: var(--bc-muted);
+}
+
+.tv-legal-links a:hover,
+.tv-legal-links summary:hover {
+  color: var(--bc-paper);
+}
+
+.tv-terms-details {
+  position: relative;
+}
+
+.tv-terms-details summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.tv-terms-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.tv-terms-pop {
+  position: absolute;
+  bottom: 24px;
+  right: 0;
+  background: #121210;
+  border: 1px solid var(--bc-rule-strong);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  white-space: nowrap;
+  z-index: 50;
+}
+
+.tv-terms-pop a {
+  font-size: 11px;
+  color: var(--bc-paper-soft);
+}
+
+.tv-legal-banner {
+  position: fixed;
+  bottom: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 16px;
+  background: #121210;
+  border: 1px solid var(--bc-rule-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--bc-paper-soft);
+}
+
+.tv-legal-banner a {
+  color: var(--bc-paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tv-legal-banner button {
+  color: var(--bc-muted);
+  cursor: pointer;
+}
+
+/* Fallback styles (404 / noscript) */
+.bc-quote-text {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+  line-height: 1.12;
+  color: var(--bc-paper);
+}
+
+.bc-noscript {
+  max-width: 640px;
+  margin: 12vh auto;
+  padding: 24px;
+  color: var(--bc-paper);
+  font-family: var(--font-serif);
+}
+
+.bc-noscript a {
+  text-decoration: underline;
+}
+
+/* ── Brief 1990s CRT channel-switching transitions (~320ms) ────── */
+
+.tv-tx-channel-switch {
+  animation: tv-tx-channel 320ms var(--bc-ease) both;
+}
+@keyframes tv-tx-channel {
   0% {
     opacity: 0;
-    transform: translate3d(0, 10%, 0) scale(0.6);
+    transform: translate3d(0, 14px, 0) scaleY(0.95);
   }
-  22% {
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+}
+
+.tv-tx-iris-h {
+  animation: tv-tx-iris 340ms var(--bc-ease) both;
+}
+@keyframes tv-tx-iris {
+  0% {
+    opacity: 0.4;
+    clip-path: inset(0% 50% 0% 50%);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+.tv-tx-pixel-cut {
+  animation: tv-tx-pixel 260ms steps(5, end) both;
+}
+@keyframes tv-tx-pixel {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tv-tx-vhs-tracking {
+  animation: tv-tx-vhs 300ms var(--bc-ease) both;
+}
+@keyframes tv-tx-vhs {
+  0% {
+    opacity: 0.15;
+    transform: translate3d(-22px, 0, 0) skewX(-3deg);
+  }
+  55% {
+    opacity: 0.85;
+    transform: translate3d(6px, 0, 0) skewX(0.8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) skewX(0deg);
+  }
+}
+
+.tv-tx-scanline-wipe {
+  animation: tv-tx-scan 340ms var(--bc-ease) both;
+}
+@keyframes tv-tx-scan {
+  0% {
     opacity: 0.5;
+    clip-path: inset(100% 0% 0% 0%);
   }
   100% {
-    opacity: 0;
-    transform: translate3d(-6%, -160%, 0) scale(2.1);
-  }
-}
-
-@keyframes fog-drift {
-  from {
-    transform: translate3d(-6%, 0, 0);
-  }
-  to {
-    transform: translate3d(6%, 0, 0);
-  }
-}
-
-@keyframes plane-cross {
-  from {
-    transform: translate3d(-12vw, 0, 0);
-  }
-  to {
-    transform: translate3d(112vw, -3vh, 0);
-  }
-}
-
-@keyframes siren-wash {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  8%,
-  92% {
-    opacity: 0.5;
-  }
-  0%,
-  20%,
-  40%,
-  60%,
-  80% {
-    background-color: color-mix(in srgb, var(--neon-red) 24%, transparent);
-  }
-  10%,
-  30%,
-  50%,
-  70%,
-  90% {
-    background-color: color-mix(in srgb, #2f6bff 24%, transparent);
-  }
-}
-
-/* Signs coming on in groups as the city loads. */
-@keyframes sign-rise {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
     opacity: 1;
-    transform: translateY(0);
+    clip-path: inset(0% 0% 0% 0%);
   }
 }
 
-/* Decorative flicker only — kept slow, and far under any flash threshold. */
-@keyframes sign-flicker {
-  0%,
-  93%,
+.tv-tx-vertical-roll {
+  animation: tv-tx-roll 320ms var(--bc-ease) both;
+}
+@keyframes tv-tx-roll {
+  0% {
+    opacity: 0.2;
+    transform: translate3d(0, 32px, 0);
+  }
   100% {
     opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
-  94% {
-    opacity: 0.55;
+}
+
+.tv-tx-split-curtain {
+  animation: tv-tx-curtain 340ms var(--bc-ease) both;
+}
+@keyframes tv-tx-curtain {
+  0% {
+    opacity: 0.35;
+    clip-path: inset(50% 0% 50% 0%);
   }
-  95% {
+  100% {
     opacity: 1;
-  }
-  96.5% {
-    opacity: 0.72;
+    clip-path: inset(0% 0% 0% 0%);
   }
 }
 
-.flicker-slow {
-  animation: sign-flicker 11s steps(60, end) infinite;
+.tv-tx-signal-collapse {
+  animation: tv-tx-collapse 340ms var(--bc-ease) both;
 }
-.flicker-slower {
-  animation: sign-flicker 17s steps(60, end) infinite;
-  animation-delay: -4s;
-}
-
-@keyframes marquee-chase {
-  from {
-    background-position:
-      0 1px,
-      0 calc(100% - 1px);
+@keyframes tv-tx-collapse {
+  0% {
+    opacity: 0.2;
+    transform: scaleY(0.03);
   }
-  to {
-    background-position:
-      var(--bulb-gap) 1px,
-      calc(var(--bulb-gap) * -1) calc(100% - 1px);
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
   }
 }
 
-.marquee-bulbs[data-chase="true"] {
-  animation: marquee-chase 700ms linear infinite;
+/* ── Mobile & short viewports ──────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .tv-footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .tv-ext-links {
+    justify-content: center;
+    gap: 8px 0;
+  }
+  .tv-ext-sep {
+    margin-inline: 9px;
+  }
+  .tv-terms-pop {
+    right: 50%;
+    transform: translateX(50%);
+  }
+  .tv-source-pop {
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
-/* ══════════════════════════════════════════════════════════════
-   Drawers
-   ══════════════════════════════════════════════════════════════ */
+/* ── Reduced motion & hidden tab ───────────────────────────────── */
 
-.drawer-scroll {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--rule-strong) transparent;
+body.tv-tab-hidden .tv-led,
+body.tv-tab-hidden .bc-blink {
+  animation-play-state: paused !important;
 }
 
-.drawer-scroll::-webkit-scrollbar {
-  width: 8px;
-}
-.drawer-scroll::-webkit-scrollbar-thumb {
-  background: var(--rule-strong);
-  border-radius: 99px;
-}
-
-/* ══════════════════════════════════════════════════════════════
-   Motion modes
-   ══════════════════════════════════════════════════════════════ */
-
-/* Reduced: no drifting atmosphere, no cinematic events, tickers still move. */
-[data-motion="reduced"] .fx-ambient,
-[data-motion="reduced"] .fx-event {
+body.tv-reduced .tv-crt-boot,
+body.tv-reduced .tv-fx-snow {
   display: none !important;
 }
 
-[data-motion="reduced"] .flicker-slow,
-[data-motion="reduced"] .flicker-slower,
-[data-motion="reduced"] .marquee-bulbs[data-chase="true"] {
+body.tv-reduced .tv-led,
+body.tv-reduced .bc-blink,
+body.tv-reduced .tv-frame {
   animation: none !important;
 }
 
-/* Still: nothing moves. Tickers switch to discrete updates in JS. */
-[data-motion="still"] .fx-ambient,
-[data-motion="still"] .fx-event,
-[data-motion="still"] .fx-traffic,
-[data-motion="still"] .fx-pedestrian {
-  display: none !important;
-}
-
-[data-motion="still"] *,
-[data-motion="still"] *::before,
-[data-motion="still"] *::after {
-  animation: none !important;
-  transition-duration: 1ms !important;
-}
-
-/* The OS preference is the starting point; the in-scene control can override
-   it, which is why this only guards decorative animation rather than all of it. */
 @media (prefers-reduced-motion: reduce) {
-  .flicker-slow,
-  .flicker-slower {
-    animation: none !important;
+  .tv-crt-boot,
+  .tv-fx-snow {
+    display: none !important;
   }
-}
-
-@media print {
-  .city-viewport {
-    display: none;
+  .tv-led,
+  .bc-blink,
+  .tv-frame {
+    animation: none !important;
   }
 }
