@@ -1,21 +1,28 @@
-import { CityViewport } from "@/components/city/CityViewport";
-import { getNews } from "@/lib/news";
-import { getCityData } from "@/lib/project-data";
+import { BroadcastExperience } from "@/components/broadcast/BroadcastExperience";
+import { PUBLIC_LINKS } from "@/config/site";
+import { AppLink } from "@/context/DeploymentContext";
 
-// Project data is eligible for hourly refresh. News has a nested 15-minute
-// cache window, so Next correctly reports the page's effective revalidation as
-// 15 minutes — the lowest cache lifetime in the route tree.
-export const revalidate = 3600;
-
-export default async function HomePage() {
-  const [data, news] = await Promise.all([getCityData(), getNews()]);
-
-  // Read on the server, where env vars are always available, and handed to the
-  // client tree — the plate URL is a raw string Next does not rewrite.
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  // Serialized into the client tree so relative dates have one deterministic
-  // reference on both sides of hydration, including long-lived static builds.
-  const renderedAt = new Date().toISOString();
-
-  return <CityViewport data={data} news={news} basePath={basePath} renderedAt={renderedAt} />;
+export default function HomePage() {
+  return (
+    <>
+      <BroadcastExperience />
+      <noscript>
+        <main className="bc-noscript">
+          <h1>wpggLabs</h1>
+          <p>Somewhere on the internet. Enable JavaScript for the scrolling broadcast sequence.</p>
+          <ul>
+            {PUBLIC_LINKS.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+            <li>
+              <AppLink href="/privacy">Privacy policies</AppLink>
+            </li>
+          </ul>
+          <p>Be curious. Stay human. Made on Earth. Hosted somewhere.</p>
+        </main>
+      </noscript>
+    </>
+  );
 }
