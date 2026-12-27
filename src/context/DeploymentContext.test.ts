@@ -6,8 +6,8 @@ describe("buildStaticHref", () => {
     expect(buildStaticHref("/privacy/quickreceipt", "/wpgglabs.is-a.dev")).toBe(
       "/wpgglabs.is-a.dev/privacy/quickreceipt/",
     );
-    expect(buildStaticHref("/?project=commonpact", "/wpgglabs.is-a.dev")).toBe(
-      "/wpgglabs.is-a.dev/?project=commonpact",
+    expect(buildStaticHref("/?project=quickreceipt", "/wpgglabs.is-a.dev")).toBe(
+      "/wpgglabs.is-a.dev/?project=quickreceipt",
     );
   });
 
